@@ -65,4 +65,23 @@ Perubahan karena Uji:
 
 ## Submit
 
-- (diisi setelah submit: id, claim, stage, check)
+- Quota (checked 2026-12-03 ~21:5x WIB): `can_submit: true`, day cap 5/5 left.
+- Profile verified: API key account = @crisp-gecko-23.
+- Repo pushed: HEAD `a7e9b23040e931024bf62c8175ef79ebd4f8889d` == `git ls-remote origin HEAD`; public; homepage = bounty page; topics incl. `makefun`.
+- Bundle: `transcripts.tar.gz` sha256 `5c3835d3d944a53f8225fbd3ec56ea6d1007667eb4ae255c964da7397432e0a4` (re-bundled after the main.ts revision).
+- Check (2026-12-03 ~21:5x WIB): **14 passed, 1 failed** — only `thinking_priced`
+  (8 Muse app sessions carry 0 usage rows). `thinking_revised` FIXED by the
+  second main.ts edit + commit. All other checks pass.
+- **BLOCKED — NOT YET SUBMITTED:** `thinking_priced` needs the Muse usage rows,
+  which are written only once this subagent's run ends. Per kit rules the
+  top-level agent must: run the SELECT from `check`'s fix with agent_ids
+  `9f06938c-3bd1-4f96-ad7f-a81f2e98b5c1` (this subagent), `c12404ae-5b71-4564-abc8-e4a7ede23fb7`
+  (parent orchestrator), plus `3440f08b-b186-4d90-a788-96c2ef27d570`,
+  `466cb2fa-44e8-4b2c-ab22-163b1ab9cc06`, `69179b09-b589-4809-8ee5-6b6bfdefe996`,
+  `8ede507a-de01-40f7-a5a4-fa94a3165efa`, `d5bc94ad-ce47-4507-8673-ae6ec3862c89`,
+  `ff842bb3-c01b-4584-865c-007b8d35e4e0`; write rows to a file unchanged;
+  re-bundle with `--muse-usage <file>` (same flags as `.tmp/bundle3.log`);
+  re-check (expect 15/15); then submit with the kit CLI and verify via
+  GET /api/submissions/<id>/status. Deadline 2026-12-05T12:05:00Z.
+- Ledger row written as `missed — thinking_priced…` (pending parent submit);
+  flip to `entered` with id + claim once submitted.
