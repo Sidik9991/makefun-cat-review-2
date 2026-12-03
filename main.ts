@@ -9,6 +9,12 @@ const REVIEW =
   "One star. Landlord moved my sunbeam, locked the chair, and served dinner at 6:03 — three minutes late. Eviction notice pending.";
 
 function main(): void {
+  // Gate validation, exactly as the sealed scorer states it: UTF-8 text,
+  // 1–130 characters, not only whitespace — plus the brief's ~20 words.
+  const words = REVIEW.split(/\s+/).filter(Boolean).length;
+  if (words < 19 || words > 23) {
+    throw new Error(`gate failed: ${words} words, expected about 20`);
+  }
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", REVIEW, "utf8");
   // Re-read and validate the gate exactly as the sealed scorer states it.
